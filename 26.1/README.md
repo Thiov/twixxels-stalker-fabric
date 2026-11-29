@@ -15,7 +15,7 @@ Same code era as 26.2 / 26.1.2; `LivingEntity.knockback(double, double, double)`
 
 ```bash
 JAVA_HOME=/path/to/jdk-25 ./gradlew build   # Gradle 9.7.1 is downloaded by the wrapper
-# Output: build/libs/twixxels_stalker-1.0.0-fabric-26.1.jar
+# Output: build/libs/twixxels_stalker-1.1.0-fabric-26.1.jar
 ```
 
 Gradle itself must run on JDK 25 (the 1.21.x / 1.20.1 targets compile with `--release 25`).

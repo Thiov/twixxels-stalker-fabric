@@ -22,6 +22,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.level.ServerLevelAccessor;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
@@ -43,6 +47,7 @@ public class StalkerEntity extends PathfinderMob {
     public static final Set<UUID> ALIVE_UUIDS = Collections.newSetFromMap(new ConcurrentHashMap<>());
     public static final int STALK_LIFETIME_TICKS = 1560;
     public static final int BEHIND_SCARE_TICKS = 100;
+    public static final int SPAWN_EGG_GRACE_TICKS = 100;
 
     private static final EntityDataAccessor<Byte> IMAGE_INDEX = SynchedEntityData.defineId(StalkerEntity.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Boolean> IS_BEHIND_SCARE = SynchedEntityData.defineId(StalkerEntity.class, EntityDataSerializers.BOOLEAN);
@@ -52,6 +57,7 @@ public class StalkerEntity extends PathfinderMob {
     private ServerPlayer chaseTarget = null;
     private int timer = 0;
     private int chaseTeleportTimer = 0;
+    private int proximityGraceTicks = 0;
 
     public StalkerEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -118,15 +124,20 @@ public class StalkerEntity extends PathfinderMob {
     }
 
     private void tickStalk() {
-        Player nearby = this.level().getNearestPlayer(this, StalkerConfig.STALK_PROXIMITY_DESPAWN);
-        if (nearby != null) {
-            nearby.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0, false, false), this);
-            this.discard();
+        if (this.proximityGraceTicks > 0) {
+            // spawn-egg stalkers start right next to the player; give them a moment before the vanish check
+            this.proximityGraceTicks--;
         } else {
-            this.timer++;
-            if (this.timer >= STALK_LIFETIME_TICKS) {
+            Player nearby = this.level().getNearestPlayer(this, StalkerConfig.STALK_PROXIMITY_DESPAWN);
+            if (nearby != null) {
+                nearby.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0, false, false), this);
                 this.discard();
+                return;
             }
+        }
+        this.timer++;
+        if (this.timer >= STALK_LIFETIME_TICKS) {
+            this.discard();
         }
     }
 
@@ -237,6 +248,17 @@ public class StalkerEntity extends PathfinderMob {
             }
         }
         return null;
+    }
+
+    /** Spawn eggs give a random stalk image and a short grace period so it doesn't vanish the instant it appears. */
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData, @Nullable CompoundTag tag) {
+        SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData, tag);
+        if (reason == MobSpawnType.SPAWN_EGG) {
+            this.setupStalk(this.getRandom().nextInt(6) + 1);
+            this.proximityGraceTicks = SPAWN_EGG_GRACE_TICKS;
+        }
+        return data;
     }
 
     @Override

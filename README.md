@@ -1,8 +1,8 @@
-# Twixxel's Stalker — Fabric port (26.3, 26.2, 26.1.2, 26.1, 1.21.11, 1.21.10, 1.20.1)
+# Twixxel's Stalker — Fabric port (26.3, 26.2, 26.1.2, 26.1, 1.21.11, 1.21.10, 1.21.1, 1.20.1)
 
 A Fabric port of **[Twixxel's Stalker](https://www.curseforge.com/minecraft/mc-mods/twixxels-stalker)** by **MrPerkasc** (original idea by Twixxel_lesgo, designs by LCrandom), brought from Forge 1.20.1 to **Fabric**. The repository root is the build for the newest Minecraft version, **26.3**.
 
-> **Looking for another Minecraft version?** The [`26.2/`](26.2/), [`26.1.2/`](26.1.2/), [`26.1/`](26.1/), [`1.21.11/`](1.21.11/), [`1.21.10/`](1.21.10/) and [`1.20.1/`](1.20.1/) subdirectories are self-contained Fabric builds for those Minecraft versions (own `build.gradle`, `gradle.properties` and `src/`). Pick the folder that matches your game version.
+> **Looking for another Minecraft version?** The [`26.2/`](26.2/), [`26.1.2/`](26.1.2/), [`26.1/`](26.1/), [`1.21.11/`](1.21.11/), [`1.21.10/`](1.21.10/), [`1.21.1/`](1.21.1/) and [`1.20.1/`](1.20.1/) subdirectories are self-contained Fabric builds for those Minecraft versions (own `build.gradle`, `gradle.properties` and `src/`). Pick the folder that matches your game version.
 
 > **Playing NeoForge or Forge?** See the sibling project [twixxels-stalker-neoforge](https://github.com/Thiov/twixxels-stalker-neoforge).
 
@@ -18,6 +18,8 @@ A Fabric port of **[Twixxel's Stalker](https://www.curseforge.com/minecraft/mc-m
 - **Behind scares** — a brief jumpscare image materialises right behind you.
 - **Chases** — a Stalker spawns and relentlessly teleports toward you *only while you aren't looking
   at it* (FOV cone + line-of-sight check), carving through blocks and dealing damage in melee.
+- **Spawn egg** (`stalker:stalker_spawn_egg`, in the Spawn Eggs creative tab) — places a stalk-mode
+  Stalker with a random image. It ignores the walk-too-close vanish for its first 5 seconds.
 - **Ambient "break" sounds** played to all players on a timer.
 - **Bad weather** (rain/thunder) halves the event cooldowns.
 - **Config file** (`config/twixxels_stalker.json`) exposing all of the original's tunables
@@ -29,15 +31,16 @@ A Fabric port of **[Twixxel's Stalker](https://www.curseforge.com/minecraft/mc-m
 
 | Minecraft | Folder | Fabric Loader | Fabric API | Java | Jar |
 |---|---|---|---|---|---|
-| **26.3** | (this folder) | ≥ 0.20.1 | ≥ 0.165.0+26.3 | 25 | `twixxels_stalker-1.0.0-fabric-26.3.jar` |
-| **26.2** | [`26.2/`](26.2/) | ≥ 0.19.2 | ≥ 0.153.0+26.2 | 25 | `twixxels_stalker-1.0.0-fabric-26.2.jar` |
-| **26.1.2** | [`26.1.2/`](26.1.2/) | ≥ 0.19.2 | ≥ 0.146.1+26.1.2 | 25 | `twixxels_stalker-1.0.0-fabric-26.1.2.jar` |
-| **26.1** | [`26.1/`](26.1/) | ≥ 0.19.2 | ≥ 0.145.1+26.1 | 25 | `twixxels_stalker-1.0.0-fabric-26.1.jar` |
-| **1.21.11** | [`1.21.11/`](1.21.11/) | ≥ 0.16.0 | ≥ 0.141.0+1.21.11 | 21 | `twixxels_stalker-1.0.0-fabric-1.21.11.jar` |
-| **1.21.10** | [`1.21.10/`](1.21.10/) | ≥ 0.16.0 | ≥ 0.138.0+1.21.10 | 21 | `twixxels_stalker-1.0.0-fabric-1.21.10.jar` |
-| **1.20.1** | [`1.20.1/`](1.20.1/) | ≥ 0.15.0 | ≥ 0.92.0+1.20.1 | 17 | `twixxels_stalker-1.0.0-fabric-1.20.1.jar` |
+| **26.3** | (this folder) | ≥ 0.20.1 | ≥ 0.165.0+26.3 | 25 | `twixxels_stalker-1.1.0-fabric-26.3.jar` |
+| **26.2** | [`26.2/`](26.2/) | ≥ 0.19.2 | ≥ 0.153.0+26.2 | 25 | `twixxels_stalker-1.1.0-fabric-26.2.jar` |
+| **26.1.2** | [`26.1.2/`](26.1.2/) | ≥ 0.19.2 | ≥ 0.146.1+26.1.2 | 25 | `twixxels_stalker-1.1.0-fabric-26.1.2.jar` |
+| **26.1** | [`26.1/`](26.1/) | ≥ 0.19.2 | ≥ 0.145.1+26.1 | 25 | `twixxels_stalker-1.1.0-fabric-26.1.jar` |
+| **1.21.11** | [`1.21.11/`](1.21.11/) | ≥ 0.16.0 | ≥ 0.141.0+1.21.11 | 21 | `twixxels_stalker-1.1.0-fabric-1.21.11.jar` |
+| **1.21.10** | [`1.21.10/`](1.21.10/) | ≥ 0.16.0 | ≥ 0.138.0+1.21.10 | 21 | `twixxels_stalker-1.1.0-fabric-1.21.10.jar` |
+| **1.21.1** | [`1.21.1/`](1.21.1/) | ≥ 0.16.0 | ≥ 0.116.0+1.21.1 | 21 | `twixxels_stalker-1.1.0-fabric-1.21.1.jar` |
+| **1.20.1** | [`1.20.1/`](1.20.1/) | ≥ 0.15.0 | ≥ 0.92.0+1.20.1 | 17 | `twixxels_stalker-1.1.0-fabric-1.20.1.jar` |
 
-Loader and Fabric API are the minimum versions each jar declares (the builds were compiled against the versions in each folder's `gradle.properties`). The jars are pinned to the Minecraft line they were compiled for (`~26.2`, `~26.1`, exactly `1.21.11` / `1.21.10`, `~1.20.1`) because the render and entity APIs differ between them; the 26.3 build accepts `>=26.3`.
+Loader and Fabric API are the minimum versions each jar declares (the builds were compiled against the versions in each folder's `gradle.properties`). The jars are pinned to the Minecraft line they were compiled for (`~26.2`, `~26.1`, exactly `1.21.11` / `1.21.10`, `~1.21.1`, `~1.20.1`) because the render and entity APIs differ between them; the 26.3 build accepts `>=26.3`.
 
 ## Requirements (this folder, Minecraft 26.3)
 
@@ -54,7 +57,7 @@ The included `gradlew` downloads Gradle 9.7.1 on first run. Build with **JDK 25*
 JAVA_HOME=/path/to/jdk-25 ./gradlew build
 ```
 
-The mod jar is produced in `build/libs/` (for example `twixxels_stalker-1.0.0-fabric-26.3.jar`).
+The mod jar is produced in `build/libs/` (for example `twixxels_stalker-1.1.0-fabric-26.3.jar`).
 
 ## Version notes
 

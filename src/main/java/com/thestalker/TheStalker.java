@@ -5,6 +5,7 @@ import com.thestalker.command.StalkerCommand;
 import com.thestalker.entity.StalkerEntity;
 import com.thestalker.events.StalkerScheduler;
 import com.thestalker.registry.ModEntities;
+import com.thestalker.registry.ModItems;
 import com.thestalker.registry.ModSounds;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -24,6 +25,7 @@ public class TheStalker implements ModInitializer {
         StalkerConfig.load();
         ModSounds.init();
         ModEntities.init();
+        ModItems.init();
 
         FabricDefaultAttributeRegistry.register(ModEntities.STALKER, StalkerEntity.createAttributes().build());
 
